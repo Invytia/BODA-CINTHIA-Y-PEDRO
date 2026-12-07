@@ -33,10 +33,11 @@ body{background:#E9E0C8;color:var(--texto);font-family:var(--titulo);font-size:1
 #audio-btn{position:fixed;bottom:22px;right:22px;width:52px;height:52px;border-radius:50%;border:1px solid var(--verde-os);background:var(--crema);color:var(--verde-os);font-size:1.1rem;cursor:pointer;z-index:9000;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 
 /* FONDO FIJO: la imagen no se estira ni se repite; el contenido corre sobre ella */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#E9E0C8 url('assets/fondo.jpg') center top/cover no-repeat}
+html{background:#E9E0C8}
+body::before{content:"";position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:-1;background:#E9E0C8 url('assets/fondo.jpg') center center/cover no-repeat}
 
 /* CONTENIDO */
-#invitation-content{visibility:hidden;opacity:0;transition:opacity 1.5s;padding:24px 12px 40px}
+#invitation-content{visibility:hidden;opacity:0;transition:opacity 1.5s;padding:0 0 40px;min-height:100vh}
 .paper{max-width:640px;margin:0 auto;padding:60px 36px;text-align:center}
 section{margin-bottom:56px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
@@ -92,8 +93,7 @@ h2{font-family:var(--titulo);font-weight:500;font-size:2.4rem;color:var(--verde-
 .dress{background:linear-gradient(160deg,#5B7B34,#44601F);color:var(--crema);padding:44px 28px;margin:0 -12px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
 .dress h2{color:var(--crema)}
 .dress .sub{color:var(--beige)}
-.dress-ic{display:flex;justify-content:center;align-items:center;gap:30px;margin:14px 0 12px;color:var(--crema);font-size:2.6rem}
-.dress-ic svg{width:2.9rem;height:2.9rem;fill:currentColor}
+.dress-img{display:block;width:100%;max-width:100%;height:auto;margin:14px auto 12px}
 .swatch{display:inline-block;width:44px;height:44px;border-radius:50%;background:var(--verde);border:2px solid var(--crema);margin:8px 0 6px}
 .adultos{margin-top:20px;padding-top:16px;border-top:1px solid rgba(243,236,216,.35);font-family:var(--sans);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--crema)}
 .adultos i{margin-right:8px}
@@ -142,7 +142,7 @@ input[type=text]:focus,select:focus,textarea:focus{border-bottom-color:var(--ver
 
 footer{text-align:center;padding:10px 0 30px;font-family:var(--sans);font-size:.6rem;letter-spacing:5px;color:var(--tinta);text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
-@media(max-width:480px){.paper{padding:48px 20px}.names .n{font-size:3.4rem}.names .y{font-size:2.8rem}.hotel{flex-direction:column;text-align:center}}
+@media(max-width:480px){.paper{padding:40px 18px}.names .n{font-size:3.4rem}.names .y{font-size:2.8rem}.hotel{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
@@ -231,10 +231,7 @@ footer{text-align:center;padding:10px 0 30px;font-family:var(--sans);font-size:.
     <div class="dress">
       <p class="sub">Código de vestimenta</p>
       <h2>Formal / Etiqueta</h2>
-      <div class="dress-ic">
-        <i class="fa-solid fa-person-dress" aria-label="Vestido"></i>
-        <svg viewBox="0 0 64 64" role="img" aria-label="Moño de hombre"><path d="M4 18c0-3 3-5 6-3l17 10c3 2 3 6 0 8L10 43c-3 2-6 0-6-3z"/><path d="M60 18c0-3-3-5-6-3L37 25c-3 2-3 6 0 8l17 10c3 2 6 0 6-3z"/><rect x="26" y="23" width="12" height="18" rx="4"/></svg>
-      </div>
+      <img class="dress-img" src="assets/vestimenta.png" alt="Código de vestimenta">
       <span class="swatch"></span>
       <p>El color <b>verde</b> está reservado para los novios.<br>Agradecemos no usarlo en tu atuendo.</p>
       <p class="adultos"><i class="fa-solid fa-ban"></i>Evento solo para adultos<br>No niños</p>
