@@ -47,11 +47,17 @@ h2{font-family:var(--titulo);font-weight:500;font-size:2.4rem;color:var(--verde-
 .orn{color:var(--verde);margin:14px 0 22px;display:flex;align-items:center;justify-content:center;gap:14px}
 .orn::before,.orn::after{content:"";width:60px;height:1px;background:var(--verde);opacity:.7}
 
-/* FOTOS: siempre completas (sin recorte) */
+/* FOTOS */
 .foto{margin:0 0 56px;padding:8px;background:rgba(255,255,255,.7);border:1px solid rgba(78,107,44,.3);box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .foto img{display:block;width:100%;height:auto;max-width:100%}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:56px;align-items:start}
+
+/* PAREJAS DE FOTOS: mismo tamaño siempre (cambia --ratio si quieres otra proporción) */
+.duo{--ratio:4/5;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:56px;align-items:stretch}
 .duo .foto{margin:0;padding:5px}
+.duo .foto img{width:100%;height:auto;aspect-ratio:var(--ratio);object-fit:cover;object-position:center}
+/* Pareja pegada a una foto horizontal justo debajo */
+.duo.pegado{margin-bottom:12px}
+.foto.ancha{margin-bottom:56px;padding:5px}
 
 /* HERO */
 .hero .intro{font-family:var(--sans);font-size:.9rem;letter-spacing:4px;text-transform:uppercase;color:var(--tinta)}
@@ -87,7 +93,7 @@ h2{font-family:var(--titulo);font-weight:500;font-size:2.4rem;color:var(--verde-
 .ti{display:flex;align-items:center;gap:18px;margin-bottom:26px;position:relative}
 .ti i{width:32px;height:32px;border-radius:50%;background:var(--crema);border:1px solid var(--verde-os);color:var(--verde-os);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
 .ti b{display:block;font-family:var(--sans);font-size:1rem;color:var(--verde-os);letter-spacing:1px}
-.ti span{font-size:1.6rem;color:var(--tinta)}
+.ti span{font-size:1.6rem;color:var(--tinta);line-height:1.2;display:block}
 
 /* VESTIMENTA */
 .dress{background:linear-gradient(160deg,#5B7B34,#44601F);color:var(--crema);padding:44px 28px;margin:0 -12px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
@@ -207,6 +213,7 @@ footer{text-align:center;padding:10px 0 30px;font-family:var(--sans);font-size:.
     <button class="btn" onclick="downloadICS()"><i class="fa-regular fa-calendar-plus"></i> Agregar al calendario</button>
   </section>
 
+  <!-- FOTOS 3 y 4: mismo tamaño -->
   <div class="duo reveal">
     <figure class="foto"><img src="assets/3.jpg" alt="Cinthia y Pedro" loading="lazy"></figure>
     <figure class="foto"><img src="assets/4.jpg" alt="Cinthia y Pedro" loading="lazy"></figure>
@@ -217,10 +224,11 @@ footer{text-align:center;padding:10px 0 30px;font-family:var(--sans);font-size:.
     <h2>Itinerario</h2>
     <div class="orn"><i class="fa-regular fa-clock"></i></div>
     <div class="tl">
-      <div class="ti"><i class="fa-solid fa-church"></i><div><b>18:00 HRS</b><span>Misa en Parroquia</span></div></div>
-      <div class="ti"><i class="fa-solid fa-champagne-glasses"></i><div><b>20:00 HRS</b><span>Recepción</span></div></div>
-      <div class="ti"><i class="fa-solid fa-utensils"></i><div><b>21:00 HRS</b><span>Cena</span></div></div>
-      <div class="ti"><i class="fa-solid fa-music"></i><div><b>22:00 HRS</b><span>Vals</span></div></div>
+      <div class="ti"><i class="fa-solid fa-church"></i><div><b>18:00 HRS</b><span>Ceremonia</span></div></div>
+      <div class="ti"><i class="fa-solid fa-champagne-glasses"></i><div><b>20:00 HRS</b><span>Recepción y cóctel de bienvenida</span></div></div>
+      <div class="ti"><i class="fa-solid fa-utensils"></i><div><b>21:00 HRS</b><span>Banquete</span></div></div>
+      <div class="ti"><i class="fa-solid fa-heart"></i><div><b>22:00 HRS</b><span>Vals</span></div></div>
+      <div class="ti"><i class="fa-solid fa-music"></i><div><b>23:00 HRS</b><span>Música y Celebración</span></div></div>
     </div>
   </section>
 
@@ -261,10 +269,12 @@ footer{text-align:center;padding:10px 0 30px;font-family:var(--sans);font-size:.
     <a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/1boVCIOiLEWnLsBPxrS1ly?si=a31abc5dae244fc1&pt=a13826d22cf3cad05bd44463aab80357"><i class="fa-brands fa-spotify"></i> Agregar canciones</a>
   </section>
 
-  <div class="duo reveal">
+  <!-- FOTOS 8 y 9 (verticales, mismo tamaño) + 20 (horizontal, ancho completo) -->
+  <div class="duo pegado reveal">
     <figure class="foto"><img src="assets/8.jpg" alt="Cinthia y Pedro" loading="lazy"></figure>
     <figure class="foto"><img src="assets/9.jpg" alt="Cinthia y Pedro" loading="lazy"></figure>
   </div>
+  <figure class="foto ancha reveal"><img src="assets/20.jpg" alt="Cinthia y Pedro" loading="lazy"></figure>
 
   <!-- GALERÍA EN VIVO -->
   <section class="reveal">
@@ -487,7 +497,7 @@ function sendWishes(){
 
 /* --- Agregar al calendario --- */
 function downloadICS(){
-  const d=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Cinthia y Pedro//ES\nBEGIN:VEVENT\nDTSTART:20270314T000000Z\nDTEND:20270314T070000Z\nSUMMARY:Boda de Cinthia y Pedro\nLOCATION:Parroquia El Expiatorio\nDESCRIPTION:Misa 6:00 PM. Recepción 8:00 PM en Salón San Miguel.\nEND:VEVENT\nEND:VCALENDAR`;
+  const d=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Cinthia y Pedro//ES\nBEGIN:VEVENT\nDTSTART:20270314T000000Z\nDTEND:20270314T070000Z\nSUMMARY:Boda de Cinthia y Pedro\nLOCATION:Parroquia El Expiatorio\nDESCRIPTION:Ceremonia 6:00 PM. Recepción y cóctel de bienvenida 8:00 PM en Salón San Miguel.\nEND:VEVENT\nEND:VCALENDAR`;
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([d],{type:'text/calendar;charset=utf-8'}));
   a.download='Boda_Cinthia_y_Pedro.ics';
